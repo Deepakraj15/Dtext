@@ -1,0 +1,21 @@
+# Maven
+target/
+
+# IDEs
+.idea/
+.vscode/
+
+# IntelliJ
+*.iml
+
+# Log files
+*.log
+
+# Temporary files
+*.tmp
+*.swp
+*.swo
+*~
+
+# Test files
+newfile*
