@@ -8,6 +8,7 @@ import com.googlecode.lanterna.screen.TerminalScreen;
 import com.googlecode.lanterna.terminal.DefaultTerminalFactory;
 import com.googlecode.lanterna.terminal.Terminal;
 import com.text_editor.editor.Editor;
+import com.text_editor.editor.FileHandler;
 
 public class DTextTerminal {
 
@@ -18,9 +19,9 @@ public class DTextTerminal {
         Terminal terminal = terminalFactory.createTerminal();
 
         screen = new TerminalScreen(terminal);
-        Editor editor = new Editor(screen);
-        editor.openFile(fileName);
-
+        FileHandler fileHandler = new FileHandler();
+        Editor editor = new Editor(screen,fileHandler,fileName);
+        editor.start();
         screen.startScreen();
 
         eventLoop();

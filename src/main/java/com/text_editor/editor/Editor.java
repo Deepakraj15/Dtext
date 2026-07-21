@@ -13,30 +13,18 @@ import com.googlecode.lanterna.screen.Screen;
 public class Editor {
 
     private Screen screen;
-
-    public Editor(Screen screen) {
+    private FileHandler fileHandler;
+    private String fileName; // later to be replaced with file object with meta data
+    public Editor(Screen screen, FileHandler fileHandler,String fileName) {
         this.screen = screen;
+        this.fileHandler = fileHandler;
+        this.fileName = fileName;
     }
 
-    public void openFile(String filePath) throws IOException {
-        Path path = Paths.get(filePath);
-
-        // Create file if it doesn't exist
-        if (!Files.exists(path)) {
-            Files.createFile(path);
-        }
-
-        readFile(path);
-    }
-
-    private void readFile(Path path) throws IOException {
-        // Read file
-        List<String> lines = Files.readAllLines(path);
-        if (lines.isEmpty()) {
-            lines.add("");
-        }
+    public void start() throws IOException{
+        Path filePath  = fileHandler.openFile(fileName);
+        List<String> lines = fileHandler.readFile(filePath);
         render(lines);
-
     }
 
     private void render(List<String> lines) throws IOException {
