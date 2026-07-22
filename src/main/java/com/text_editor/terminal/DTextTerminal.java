@@ -21,8 +21,10 @@ public class DTextTerminal {
         screen = new TerminalScreen(terminal);
         FileHandler fileHandler = new FileHandler();
         Editor editor = new Editor(screen,fileHandler,fileName);
-        editor.start();
+       
         screen.startScreen();
+
+        editor.start();
 
         eventLoop();
 

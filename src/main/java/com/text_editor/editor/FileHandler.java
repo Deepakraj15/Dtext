@@ -8,6 +8,14 @@ import java.util.List;
 
 public class FileHandler {
 
+    /**
+     * Open file if it exists 
+     * Create the file if it doesn't exist
+     * 
+     * @param filePath
+     * @return
+     * @throws IOException
+     */
     public Path openFile(String filePath) throws IOException {
         Path path = Paths.get(filePath);
 
@@ -17,14 +25,15 @@ public class FileHandler {
 
         return path;
     }
-        
-    public List<String> readFile(Path path) throws IOException {
-        // Read file
-        List<String> lines = Files.readAllLines(path);
-        if (lines.isEmpty()) {
-            lines.add("");
-        }
-
-        return lines;
+    
+    /**
+     * Reads and return a string of the original file.
+     * 
+     * @param path
+     * @return String representation of the file content
+     * @throws IOException
+     */
+    public String readFile(Path path) throws IOException {
+       return Files.readString(path);
     }
 }

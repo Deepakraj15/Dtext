@@ -9,25 +9,30 @@ import java.util.List;
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
+import com.text_editor.core.Piece;
+import com.text_editor.core.PieceTable;
 
 public class Editor {
 
     private Screen screen;
     private FileHandler fileHandler;
     private String fileName; // later to be replaced with file object with meta data
-    public Editor(Screen screen, FileHandler fileHandler,String fileName) {
+
+    public Editor(Screen screen, FileHandler fileHandler, String fileName) {
         this.screen = screen;
         this.fileHandler = fileHandler;
         this.fileName = fileName;
     }
 
-    public void start() throws IOException{
-        Path filePath  = fileHandler.openFile(fileName);
-        List<String> lines = fileHandler.readFile(filePath);
-        render(lines);
+    public void start() throws IOException {
+        Path filePath = fileHandler.openFile(fileName);
+        String originalContent = fileHandler.readFile(filePath);
+        PieceTable pieceTable = new PieceTable(originalContent);
+
+        render(pieceTable);
     }
 
-    private void render(List<String> lines) throws IOException {
+    private void render(PieceTable pieceTable) throws IOException {
 
         screen.clear();
 
@@ -35,9 +40,10 @@ public class Editor {
 
         TerminalSize size = screen.getTerminalSize();
 
-        // Draw file contents
-        for (int row = 0; row < lines.size() && row < size.getRows() - 1; row++) {
-            graphics.putString(0, row, lines.get(row));
+        String[] lines = pieceTable.getText().split("\n", -1);
+
+        for (int row = 0; row < lines.length; row++) {
+            graphics.putString(0, row, lines[row]);
         }
 
         // Status bar
