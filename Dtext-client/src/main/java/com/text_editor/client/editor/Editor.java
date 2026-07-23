@@ -1,27 +1,24 @@
-package com.text_editor.editor;
+package com.text_editor.client.editor;
 
 import java.io.IOException;
-import java.nio.file.Files;
 import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.util.List;
-
 import com.googlecode.lanterna.TerminalSize;
 import com.googlecode.lanterna.graphics.TextGraphics;
 import com.googlecode.lanterna.screen.Screen;
-import com.text_editor.core.Piece;
-import com.text_editor.core.PieceTable;
+import com.text_editor.common.core.PieceTable;
 
 public class Editor {
 
     private Screen screen;
     private FileHandler fileHandler;
     private String fileName; // later to be replaced with file object with meta data
+    private Controls controls;
 
     public Editor(Screen screen, FileHandler fileHandler, String fileName) {
         this.screen = screen;
         this.fileHandler = fileHandler;
         this.fileName = fileName;
+        this.controls = new Controls(screen);
     }
 
     public void start() throws IOException {
@@ -30,6 +27,8 @@ public class Editor {
         PieceTable pieceTable = new PieceTable(originalContent);
 
         render(pieceTable);
+        
+        controls.eventLoop();
     }
 
     private void render(PieceTable pieceTable) throws IOException {

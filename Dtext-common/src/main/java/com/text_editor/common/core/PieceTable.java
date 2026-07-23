@@ -1,4 +1,4 @@
-package com.text_editor.core;
+package com.text_editor.common.core;
 
 import java.util.ArrayList;
 import java.util.List;

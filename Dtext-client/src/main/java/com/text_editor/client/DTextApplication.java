@@ -1,6 +1,6 @@
-package com.text_editor;
+package com.text_editor.client;
 
-import com.text_editor.terminal.DTextTerminal;
+import com.text_editor.client.terminal.DTextTerminal;
 
 public class DTextApplication {
 

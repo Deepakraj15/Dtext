@@ -1,4 +1,4 @@
-package com.text_editor.editor;
+package com.text_editor.client.editor;
 
 import java.io.IOException;
 import java.nio.file.Files;

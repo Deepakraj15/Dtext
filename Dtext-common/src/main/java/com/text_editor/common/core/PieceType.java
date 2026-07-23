@@ -1,4 +1,4 @@
-package com.text_editor.core;
+package com.text_editor.common.core;
 
 public enum PieceType{
     ORIGINAL,
