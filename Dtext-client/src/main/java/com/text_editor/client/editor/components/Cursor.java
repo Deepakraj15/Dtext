@@ -1,24 +1,16 @@
 package com.text_editor.client.editor.components;
 
-import lombok.AllArgsConstructor;
 import lombok.Getter;
-import lombok.Setter;
 
 @Getter
-@Setter
-@AllArgsConstructor
 public class Cursor {
 
     private int row;
     private int column;
 
     public Cursor() {
-        this(0, 0);
-    }
-
-    public void setPosition(int row, int column) {
-        this.row = row;
-        this.column = column;
+        this.row = 0;
+        this.column = 0;
     }
 
     public void moveLeft() {
@@ -27,8 +19,10 @@ public class Cursor {
         }
     }
 
-    public void moveRight() {
-        column++;
+    public void moveRight(int lineLength) {
+        if (column < lineLength) {
+            column++;
+        }
     }
 
     public void moveUp() {
@@ -37,7 +31,17 @@ public class Cursor {
         }
     }
 
-    public void moveDown() {
-        row++;
+    public void moveDown(int totalLines) {
+        if (row < totalLines - 1) {
+            row++;
+        }
+    }
+
+    public void setColumn(int column) {
+        this.column = Math.max(0, column);
+    }
+
+    public void setRow(int row) {
+        this.row = Math.max(0, row);
     }
 }

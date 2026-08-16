@@ -17,15 +17,17 @@ public class DTextTerminal {
         Terminal terminal = terminalFactory.createTerminal();
 
         screen = new TerminalScreen(terminal);
-        FileHandler fileHandler = new FileHandler();
-        Editor editor = new Editor(screen,fileHandler,fileName);
-       
-        screen.startScreen();
 
-        editor.start();
+        try {
+            FileHandler fileHandler = new FileHandler();
+            Editor editor = new Editor(screen, fileHandler, fileName);
 
-        screen.stopScreen();
+            screen.startScreen();
+
+            editor.start();
+        } finally {
+            screen.stopScreen();
+        }
     }
 
-   
 }
